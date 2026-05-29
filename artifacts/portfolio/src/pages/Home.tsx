@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 
@@ -14,11 +15,12 @@ export default function Home() {
         <Hero />
         <Skills />
         <Experience />
+        <Projects />
         <Education />
         <Contact />
       </main>
       <footer className="py-8 border-t border-border mt-20">
-        <div className="container mx-auto px-6 text-center text-muted-foreground font-mono text-sm">
+        <div className="container mx-auto px-6 text-center text-muted-foreground text-sm">
           <p>© {new Date().getFullYear()} Allan Ochieng Onyango. Built with React & Tailwind.</p>
         </div>
       </footer>

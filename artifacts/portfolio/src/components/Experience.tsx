@@ -79,7 +79,7 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 relative">
+    <section id="experience" className="py-24 relative bg-muted/20">
       <div className="container mx-auto px-6 max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -88,80 +88,74 @@ export default function Experience() {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-4 mb-12">
-            <h2 className="text-3xl font-bold font-mono text-foreground flex items-center gap-2">
-              <span className="text-primary text-xl">02.</span> Where I've Built
+            <h2 className="text-3xl font-bold text-foreground flex items-center gap-3">
+              <span className="text-accent font-serif text-2xl italic">02.</span> Where I've Built
             </h2>
-            <div className="h-[1px] bg-border flex-1 max-w-xs" />
+            <div className="section-rule" />
           </div>
 
-          <div className="space-y-12">
+          <div className="space-y-6">
             {experiences.map((job, index) => (
-              <motion.div 
+              <motion.div
                 key={job.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative pl-8 md:pl-0"
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                data-testid={`experience-card-${job.id}`}
               >
-                {/* Timeline line - mobile only */}
-                <div className="md:hidden absolute left-0 top-2 bottom-0 w-px bg-border"></div>
-                <div className="md:hidden absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-primary"></div>
-
-                <div className="bg-card border border-border/50 rounded-lg p-6 hover:border-primary/30 transition-colors group">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
+                <div className="bg-card border border-border/60 rounded-xl p-6 hover:border-primary/40 hover:shadow-sm transition-all group">
+                  <div className="flex flex-col md:flex-row md:items-start justify-between mb-3 gap-2">
                     <div>
-                      <h3 className="text-xl font-bold text-foreground">
-                        {job.role} <span className="text-primary">@ {job.company}</span>
+                      <h3 className="text-lg font-bold text-foreground">
+                        {job.role}
+                        <span className="text-accent"> @ {job.company}</span>
                       </h3>
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground font-mono text-sm">
+                    <div className="flex items-center gap-2 text-muted-foreground text-sm shrink-0">
                       <Calendar className="w-4 h-4" />
                       <span>{job.period}</span>
                     </div>
                   </div>
 
-                  <p className="text-muted-foreground mb-4 font-medium">
-                    {job.description}
-                  </p>
+                  <p className="text-muted-foreground text-sm mb-4 font-medium">{job.description}</p>
 
-                  <ul className="space-y-2 mb-6">
+                  <ul className="space-y-1.5 mb-5">
                     {job.highlights.map((highlight, i) => (
-                      <li key={i} className="flex items-start text-muted-foreground/90">
-                        <span className="text-primary mr-2 mt-1">▹</span>
+                      <li key={i} className="flex items-start text-muted-foreground text-sm">
+                        <span className="text-primary mr-2 mt-0.5 shrink-0">▸</span>
                         <span>{highlight}</span>
                       </li>
                     ))}
                   </ul>
 
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {job.tech.map((tech, i) => (
-                      <span key={i} className="font-mono text-xs text-primary bg-primary/10 px-2 py-1 rounded">
-                        {tech}
-                      </span>
+                    {job.tech.map((t, i) => (
+                      <span key={i} className="tag-pill">{t}</span>
                     ))}
                   </div>
 
                   {job.link && (
-                    <a 
-                      href={job.link} 
-                      target="_blank" 
+                    <a
+                      href={job.link}
+                      target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-foreground hover:text-primary transition-colors font-mono"
+                      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors font-medium"
+                      data-testid={`experience-link-${job.id}`}
                     >
-                      <ExternalLink className="w-4 h-4" /> Visit Project
+                      <ExternalLink className="w-3.5 h-3.5" /> Visit Project
                     </a>
                   )}
                 </div>
               </motion.div>
             ))}
           </div>
-          
-          <div className="mt-12 text-center">
-            <a 
-              href={`${import.meta.env.BASE_URL}Allan_Ochieng_CV.pdf`} 
+
+          <div className="mt-10 text-center">
+            <a
+              href={`${import.meta.env.BASE_URL}Allan_Ochieng_CV.pdf`}
               download="Allan_Ochieng_CV.pdf"
-              className="inline-flex items-center gap-2 font-mono text-primary hover:text-primary/80 transition-colors border-b border-primary border-dashed pb-1"
+              className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors border-b border-primary/50 border-dashed pb-0.5"
             >
               View Full Work History in CV
             </a>

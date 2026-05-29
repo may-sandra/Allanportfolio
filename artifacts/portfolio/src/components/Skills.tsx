@@ -56,34 +56,30 @@ export default function Skills() {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-4 mb-12">
-            <h2 className="text-3xl font-bold font-mono text-foreground flex items-center gap-2">
-              <span className="text-primary text-xl">01.</span> Technical Arsenal
+            <h2 className="text-3xl font-bold text-foreground flex items-center gap-3">
+              <span className="text-accent font-serif text-2xl italic">01.</span> Technical Arsenal
             </h2>
-            <div className="h-[1px] bg-border flex-1 max-w-xs" />
+            <div className="section-rule" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {skillCategories.map((category, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-card border border-border/50 rounded-lg p-6 hover:border-primary/50 transition-colors"
+                transition={{ duration: 0.5, delay: index * 0.07 }}
+                className="bg-card border border-border/60 rounded-xl p-6 hover:border-primary/40 hover:shadow-sm transition-all"
+                data-testid={`skill-card-${index}`}
               >
                 <div className="flex items-center gap-3 mb-4 text-primary">
                   {category.icon}
-                  <h3 className="font-semibold text-foreground tracking-wide">{category.title}</h3>
+                  <h3 className="font-semibold text-foreground text-sm tracking-wide">{category.title}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill, i) => (
-                    <span 
-                      key={i} 
-                      className="px-2 py-1 bg-secondary text-secondary-foreground text-xs font-mono rounded-md border border-border/50"
-                    >
-                      {skill}
-                    </span>
+                    <span key={i} className="tag-pill">{skill}</span>
                   ))}
                 </div>
               </motion.div>
