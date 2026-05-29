@@ -21,7 +21,7 @@ export default function Home() {
       </main>
       <footer className="py-8 border-t border-border mt-20">
         <div className="container mx-auto px-6 text-center text-muted-foreground text-sm">
-          <p>© {new Date().getFullYear()} Allan Ochieng Onyango. Built with React & Tailwind.</p>
+          <p>© {new Date().getFullYear()} Allan Ochieng Onyango. All rights reserved.</p>
         </div>
       </footer>
     </div>
