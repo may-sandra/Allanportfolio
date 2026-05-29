@@ -32,7 +32,7 @@ export default function Hero() {
           </p>
 
           <h1 className="font-serif text-6xl md:text-8xl text-foreground leading-none mb-4" data-testid="hero-name">
-            Allan<br />Ochieng.
+            Full-stack<br />Developer.
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl leading-relaxed" data-testid="hero-description">
